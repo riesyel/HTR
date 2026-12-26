@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FB9DC"/><stop offset=".55" stop-color="#A8DCEC"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9DB8"/><stop offset="1" stop-color="#6ED0D8"/></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8DC9E"/><stop offset="1" stop-color="#EFB86E"/></linearGradient>
+<linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD93D"/><stop offset="1" stop-color="#FF8A1E"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6F0F4"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6A5"/><stop offset="1" stop-color="#FFB703"/></linearGradient>
+</defs>
+
+<rect width="1000" height="700" fill="url(#sky)"/>
+
+<g stroke="#FFC93C" stroke-width="6" opacity=".85">
+<line x1="155" y1="35" x2="155" y2="58"/><line x1="155" y1="172" x2="155" y2="195"/><line x1="75" y1="115" x2="98" y2="115"/><line x1="212" y1="115" x2="235" y2="115"/><line x1="100" y1="60" x2="116" y2="76"/><line x1="194" y1="154" x2="210" y2="170"/><line x1="210" y1="60" x2="194" y2="76"/><line x1="116" y1="154" x2="100" y2="170"/>
+</g>
+<circle cx="155" cy="115" r="50" fill="url(#sun)" stroke="#E67E22" stroke-width="3"/>
+
+<g fill="#FFFFFF" stroke="#17324A" stroke-width="2.5" opacity=".96">
+<ellipse cx="330" cy="82" rx="52" ry="24"/><ellipse cx="365" cy="68" rx="38" ry="22"/><ellipse cx="300" cy="70" rx="32" ry="18"/>
+<ellipse cx="770" cy="78" rx="48" ry="20"/><ellipse cx="800" cy="66" rx="32" ry="18"/><ellipse cx="740" cy="66" rx="28" ry="15"/>
+<ellipse cx="920" cy="150" rx="36" ry="16"/><ellipse cx="940" cy="140" rx="24" ry="13"/>
+</g>
+<g fill="none" stroke="#17324A" stroke-width="3">
+<path d="M470 95 Q480 84 490 95 Q500 84 510 95"/><path d="M520 125 Q528 117 536 125 Q544 117 552 125"/><path d="M610 70 Q618 62 626 70 Q634 62 642 70"/>
+</g>
+
+<path d="M0 365 C120 320 260 325 380 360 L380 385 L0 385 Z" fill="#7FB069" stroke="#17324A" stroke-width="3"/>
+<path d="M620 365 C740 325 880 330 1000 365 L1000 385 L620 385 Z" fill="#8FBF6E" stroke="#17324A" stroke-width="3"/>
+<path d="M0 360 C140 345 300 350 430 362 L430 380 L0 380 Z" fill="#5E9E5A" opacity=".7"/>
+
+<rect x="0" y="362" width="1000" height="178" fill="url(#sea)" stroke="#17324A" stroke-width="3"/>
+<g fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".9">
+<path d="M40 405 q20 -10 40 0 t40 0"/><path d="M180 440 q20 -10 40 0 t40 0"/><path d="M520 410 q20 -10 40 0 t40 0"/><path d="M700 455 q20 -10 40 0 t40 0"/><path d="M120 490 q20 -10 40 0 t40 0"/><path d="M430 485 q20 -10 40 0 t40 0"/><path d="M820 405 q20 -10 40 0 t40 0"/>
+</g>
+<g>
+<path d="M205 432 L205 395 L232 428 Z" fill="#FFFFFF" stroke="#17324A" stroke-width="2.5"/>
+<path d="M205 432 L195 432 L212 448 L240 448 L228 432 Z" fill="#E4572E" stroke="#17324A" stroke-width="2.5"/>
+<line x1="205" y1="395" x2="205" y2="448" stroke="#17324A" stroke-width="3"/>
+</g>
+
+<g>
+<path d="M865 365 L875 265 L895 265 L905 365 Z" fill="#FFFFFF" stroke="#17324A" stroke-width="3"/>
+<path d="M870 320 L900 320 L898 295 L872 295 Z" fill="#E4572E"/>
+<path d="M874 285 L896 285 L894 265 L876 265 Z" fill="#E4572E"/>
+<rect x="868" y="245" width="34" height="22" rx="4" fill="#FFD93D" stroke="#17324A" stroke-width="3"/>
+<path d="M862 245 L912 245 L885 228 Z" fill="#E4572E" stroke="#17324A" stroke-width="3"/>
+<path d="M885 228 L885 215" stroke="#17324A" stroke-width="3"/><circle cx="885" cy="212" r="5" fill="#FFD93D" stroke="#17324A" stroke-width="2"/>
+</g>
+
+<g stroke="#17324A" stroke-width="3" fill="none">
+<path d="M72 365 C78 310 70 270 88 225" stroke="#8B5A2B" stroke-width="10"/>
+<path d="M88 225 C60 205 35 210 20 230 C45 235 65 235 88 225" fill="#2E9E6B"/>
+<path d="M88 225 C85 195 70 180 48 175 C65 195 78 210 88 225" fill="#2E9E6B"/>
+<path d="M88 225 C105 200 130 195 150 205 C130 215 108 222 88 225" fill="#2E9E6B"/>
+<path d="M88 225 C115 220 135 230 145 248 C125 245 105 238 88 225" fill="#2E9E6B"/>
+</g>
+
+<rect x="0" y="540" width="1000" height="160" fill="url(#sand)" stroke="#17324A" stroke-width="3"/>
+<path d="M0 595 L1000 595" stroke="#17324A" stroke-width="4"/>
+<path d="M0 640 C200 630 400 650 620 640 C780 633 900 645 1000 638" fill="none" stroke="#D99A4E" stroke-width="3" opacity=".7"/>
+<g fill="#C98A3D"><ellipse cx="120" cy="655" rx="10" ry="5"/><ellipse cx="260" cy="670" rx="8" ry="4"/><ellipse cx="760" cy="665" rx="11" ry="5"/><ellipse cx="910" cy="655" rx="9" ry="4"/></g>
+<g stroke="#2E9E6B" stroke-width="3" fill="none"><path d="M45 595 q4 -18 10 -24 M55 595 q0 -16 -6 -22 M65 595 q6 -14 12 -18"/><path d="M945 595 q4 -18 10 -24 M955 595 q0 -16 -6 -22"/></g>
+
+<!-- REAR WHEEL -->
+<circle cx="320" cy="480" r="115" fill="none" stroke="#17324A" stroke-width="15"/>
+<circle cx="320" cy="480" r="95" fill="none" stroke="#F7E3B0" stroke-width="6"/>
+<g stroke="#DDEAF0" stroke-width="4">
+<animateTransform attributeName="transform" type="rotate" from="0 320 480" to="360 320 480" dur="1.3s" repeatCount="indefinite"/>
+<line x1="320" y1="480" x2="415" y2="480"/><line x1="320" y1="480" x2="402" y2="527"/><line x1="320" y1="480" x2="367" y2="562"/><line x1="320" y1="480" x2="320" y2="575"/><line x1="320" y1="480" x2="273" y2="562"/><line x1="320" y1="480" x2="238" y2="527"/><line x1="320" y1="480" x2="225" y2="480"/><line x1="320" y1="480" x2="238" y2="433"/><line x1="320" y1="480" x2="273" y2="398"/><line x1="320" y1="480" x2="320" y2="365"/><line x1="320" y1="480" x2="367" y2="398"/><line x1="320" y1="480" x2="402" y2="433"/>
+</g>
+<circle cx="320" cy="480" r="13" fill="#F7E3B0" stroke="#17324A" stroke-width="3"/>
+
+<!-- FRONT WHEEL -->
+<circle cx="680" cy="480" r="115" fill="none" stroke="#17324A" stroke-width="15"/>
+<circle cx="680" cy="480" r="95" fill="none" stroke="#F7E3B0" stroke-width="6"/>
+<g stroke="#DDEAF0" stroke-width="4">
+<animateTransform attributeName="transform" type="rotate" from="0 680 480" to="360 680 480" dur="1.3s" repeatCount="indefinite"/>
+<line x1="680" y1="480" x2="775" y2="480"/><line x1="680" y1="480" x2="762" y2="527"/><line x1="680" y1="480" x2="727" y2="562"/><line x1="680" y1="480" x2="680" y2="575"/><line x1="680" y1="480" x2="633" y2="562"/><line x1="680" y1="480" x2="598" y2="527"/><line x1="680" y1="480" x2="585" y2="480"/><line x1="680" y1="480" x2="598" y2="433"/><line x1="680" y1="480" x2="633" y2="398"/><line x1="680" y1="480" x2="680" y2="365"/><line x1="680" y1="480" x2="727" y2="398"/><line x1="680" y1="480" x2="762" y2="433"/>
+</g>
+<circle cx="680" cy="480" r="13" fill="#F7E3B0" stroke="#17324A" stroke-width="3"/>
+
+<path d="M212 445 A118 118 0 0 1 428 445" fill="none" stroke="#E4572E" stroke-width="9"/>
+<path d="M572 445 A118 118 0 0 1 788 445" fill="none" stroke="#E4572E" stroke-width="9"/>
+
+<!-- FRAME -->
+<g stroke="#17324A" stroke-width="3">
+<line x1="320" y1="480" x2="485" y2="495" stroke="#E4572E" stroke-width="10"/>
+<line x1="320" y1="480" x2="375" y2="355" stroke="#E4572E" stroke-width="9"/>
+<line x1="485" y1="495" x2="375" y2="355" stroke="#E4572E" stroke-width="10"/>
+<line x1="375" y1="355" x2="645" y2="350" stroke="#E4572E" stroke-width="10"/>
+<line x1="485" y1="495" x2="660" y2="385" stroke="#E4572E" stroke-width="10"/>
+<line x1="645" y1="350" x2="660" y2="385" stroke="#17324A" stroke-width="11"/>
+<line x1="660" y1="385" x2="680" y2="480" stroke="#17324A" stroke-width="8"/>
+</g>
+<path d="M320 468 L485 476 M320 492 L485 514" stroke="#17324A" stroke-width="3" fill="none"/>
+<circle cx="485" cy="495" r="28" fill="none" stroke="#17324A" stroke-width="5"/>
+<circle cx="485" cy="495" r="6" fill="#17324A"/>
+<line x1="485" y1="495" x2="455" y2="465" stroke="#17324A" stroke-width="8"/>
+<line x1="485" y1="495" x2="515" y2="525" stroke="#17324A" stroke-width="8"/>
+<rect x="435" y="460" width="42" height="11" rx="5" fill="#17324A"/>
+<rect x="495" y="520" width="42" height="11" rx="5" fill="#17324A"/>
+
+<!-- SADDLE & HANDLEBARS -->
+<line x1="375" y1="348" x2="375" y2="358" stroke="#17324A" stroke-width="7"/>
+<path d="M328 336 C355 324 398 324 422 335 C428 342 418 349 396 349 L344 349 C330 347 324 342 328 336 Z" fill="#8B4A2B" stroke="#17324A" stroke-width="3"/>
+<line x1="645" y1="350" x2="638" y2="318" stroke="#17324A" stroke-width="8"/>
+<path d="M638 318 C655 304 676 304 690 318" fill="none" stroke="#17324A" stroke-width="7"/>
+<rect x="656" y="306" width="40" height="15" rx="7" transform="rotate(18 676 313)" fill="#8B4A2B" stroke="#17324A" stroke-width="3"/>
+<circle cx="640" cy="310" r="9" fill="#FFD93D" stroke="#17324A" stroke-width="3"/>
+
+<!-- PELICAN LEGS -->
+<path d="M420 338 L453 462" stroke="#FF8A1E" stroke-width="11"/>
+<path d="M470 334 L513 522" stroke="#FF8A1E" stroke-width="11"/>
+
+<!-- TAIL & BODY -->
+<path d="M335 250 L252 282 L318 294 L258 326 L338 316 Z" fill="url(#body)" stroke="#17324A" stroke-width="3"/>
+<path d="M315 265 C330 210 382 184 442 190 C496 195 522 236 516 286 C510 331 460 351 405 346 C355 341 310 316 315 265 Z" fill="url(#body)" stroke="#17324A" stroke-width="3.5"/>
+<path d="M355 225 C385 208 430 205 465 218 M345 260 C380 245 430 242 470 255 M360 295 C395 282 440 280 475 292" fill="none" stroke="#B8CDD6" stroke-width="3"/>
+
+<!-- CURVED NECK -->
+<path d="M470 286 C490 250 496 210 520 176 C536 155 556 140 581 138 L596 161 C576 166 561 186 551 216 C541 251 526 281 501 296 C490 301 475 296 470 286 Z" fill="url(#body)" stroke="#17324A" stroke-width="3.5"/>
+<path d="M525 205 C540 190 555 178 572 170 M535 240 C548 225 560 212 572 203" fill="none" stroke="#B8CDD6" stroke-width="3"/>
+
+<!-- HEAD & CREST -->
+<path d="M568 112 C552 94 534 92 520 102 C536 106 550 114 562 124 Z" fill="#FFFFFF" stroke="#17324A" stroke-width="3"/>
+<path d="M576 106 C566 88 550 82 536 86 C550 94 562 102 572 112 Z" fill="#FFFFFF" stroke="#17324A" stroke-width="3"/>
+<ellipse cx="592" cy="132" rx="41" ry="32" transform="rotate(-8 592 132)" fill="url(#body)" stroke="#17324A" stroke-width="3.5"/>
+
+<!-- BILL & POUCH -->
+<path d="M624 150 C640 196 676 229 721 233 C761 236 791 206 793 152 C741 163 676 161 624 150 Z" fill="url(#pouch)" stroke="#17324A" stroke-width="3.5"/>
+<path d="M648 166 C662 201 697 221 736 219" fill="none" stroke="#D96C00" stroke-width="3"/>
+<path d="M622 112 C690 118 752 128 799 140 C801 145 799 149 792 150 C730 149 670 146 622 146 Z" fill="#FF8A1E" stroke="#17324A" stroke-width="3.5"/>
+<path d="M622 146 C680 151 741 151 792 150 L788 157 C730 159 670 156 622 153 Z" fill="#FFB347" stroke="#17324A" stroke-width="3"/>
+<path d="M632 128 C692 133 752 141 790 145" fill="none" stroke="#D96C00" stroke-width="3"/>
+
+<!-- EYE -->
+<circle cx="588" cy="126" r="10" fill="#FFFFFF" stroke="#17324A" stroke-width="3"/>
+<circle cx="591" cy="127" r="5" fill="#17324A"/><circle cx="593" cy="124" r="1.8" fill="#FFFFFF"/>
+<path d="M574 112 Q588 104 602 110" fill="none" stroke="#17324A" stroke-width="3"/>
+<path d="M604 118 L614 112 M605 126 L615 122" stroke="#17324A" stroke-width="2.5"/>
+
+<!-- FEATHERED WING TO HANDLEBARS -->
+<path d="M455 224 C520 234 592 270 646 305 L676 322 C681 328 676 336 668 333 C610 316 540 296 480 286 C454 282 444 240 455 224 Z" fill="#F2F8FB" stroke="#17324A" stroke-width="3.5"/>
+<path d="M478 248 C540 262 602 292 652 320 M470 268 C530 282 590 306 638 330 M492 232 C550 248 610 280 660 312" fill="none" stroke="#9FB8C2" stroke-width="3"/>
+<path d="M648 305 L676 322 L660 330 M630 298 L656 318" fill="none" stroke="#17324A" stroke-width="2.5"/>
+
+<!-- WEBBED FEET -->
+<path d="M438 462 C450 453 472 453 484 461 L492 472 C476 481 450 481 434 472 Z" fill="#FF8A1E" stroke="#17324A" stroke-width="3"/>
+<path d="M498 520 C511 511 533 511 545 519 L553 530 C537 539 511 539 495 530 Z" fill="#FF8A1E" stroke="#17324A" stroke-width="3"/>
+<path d="M450 466 L466 472 M472 464 L482 472" stroke="#D96C00" stroke-width="2.5"/>
+<path d="M512 524 L528 530 M530 522 L540 530" stroke="#D96C00" stroke-width="2.5"/>
+
+<rect x="12" y="12" width="976" height="676" fill="none" stroke="#17324A" stroke-width="5"/>
+<rect x="24" y="24" width="952" height="652" fill="none" stroke="#17324A" stroke-width="1.5"/>
+</svg>
