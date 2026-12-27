@@ -1,6 +1,6 @@
 import { AssistantMessageEventStream, streamSimple, toolWireSchema } from '@oh-my-pi/pi-ai';
 import { registerRouter } from './universal.mjs';
-import { discoveryCalls, forward, project } from './routing.mjs';
+import { discoveryCalls, forward, isLocalModel, project } from './routing.mjs';
 
 const api = 'htr-fixed-api';
 
@@ -21,6 +21,9 @@ export default function fixed(pi) {
   pi.registerProvider('htr', {
     api,
     streamSimple({ htrApi, ...model }, context, options) {
+      if (!htrApi || htrApi === api) {
+        throw new Error('HTR: htr-fixed-api missing underlying htrApi (self-recursion guard)');
+      }
       const original = { ...model, api: htrApi };
       const catalog = prepare(context.tools);
       if (!catalog || (options?.toolChoice && options.toolChoice !== 'auto'))
@@ -43,11 +46,18 @@ export default function fixed(pi) {
     },
   });
 
-  // API-only selection is session-local. Pi-native bypasses custom APIs.
+  // API-only selection is session-local. Pi-native bypasses custom APIs, and local
+  // endpoints fall back to universal.mjs (before_provider_request) to use 1 in-flight slot.
+  let wrapping = false;
   async function wrap(_event, ctx) {
     const model = ctx.model;
-    if (!model || model.api === api || model.transport === 'pi-native') return;
-    await pi.setModel({ ...model, htrApi: model.api, api });
+    if (wrapping || !model || model.api === api || model.transport === 'pi-native' || isLocalModel(model)) return;
+    wrapping = true;
+    try {
+      await pi.setModel({ ...model, htrApi: model.api, api });
+    } finally {
+      wrapping = false;
+    }
   }
   pi.on('session_start', wrap);
   pi.on('before_agent_start', wrap);

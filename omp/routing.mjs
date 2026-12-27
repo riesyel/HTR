@@ -1,4 +1,23 @@
 const gateway = new Set(['htr_list', 'htr_inspect', 'htr_execute']);
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]', '0.0.0.0']);
+
+// Local endpoints often run with OMP in-flight limit: 1; wrapping streamSimple
+// inside streamSimple under the same model.provider consumes 2 slots and
+// self-deadlocks. Skipping fixed wrapping lets universal.mjs handle them in 1 slot.
+export function isLocalModel(model) {
+  const skipEnv = String(process.env.HTR_SKIP_FIXED_PROVIDERS ?? '').trim();
+  if (skipEnv && model?.provider) {
+    const skipped = skipEnv.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+    if (skipped.includes(String(model.provider).toLowerCase())) return true;
+  }
+  const raw = String(model?.baseUrl ?? model?.url ?? '').trim();
+  if (!raw) return false;
+  try {
+    return LOCAL_HOSTS.has(new URL(raw).hostname.toLowerCase());
+  } catch {
+    return /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(?::|\/|$)/i.test(raw);
+  }
+}
 
 export function catalog(tools, classify) {
   const entries = new Map();

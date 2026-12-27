@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getEventListeners } from 'node:events';
 import { classification } from './classify.mjs';
-import { browse, catalog, catalogCache, discoveryCalls, forward, nativeCall, project } from './routing.mjs';
+import { browse, catalog, catalogCache, discoveryCalls, forward, isLocalModel, nativeCall, project } from './routing.mjs';
 
 const classify = classification({});
 const execute = { name: 'htr_execute' };
@@ -154,4 +154,25 @@ test('browse pages do not drop the thirteenth result', () => {
   const last = browse(entries, { query: 'design/3d', offset: first.nextOffset });
   assert.deepEqual([...first.tools, ...last.tools].map(t => t.name), [...entries.keys()]);
   assert.equal(last.nextOffset, undefined);
+});
+
+test('isLocalModel detects localhost/loopback endpoints and HTR_SKIP_FIXED_PROVIDERS', () => {
+  const prev = process.env.HTR_SKIP_FIXED_PROVIDERS;
+  try {
+    delete process.env.HTR_SKIP_FIXED_PROVIDERS;
+    assert.equal(isLocalModel({ provider: 'llamacpp-lora', baseUrl: 'http://127.0.0.1:8090/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'ollama', baseUrl: 'http://localhost:11434/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'basalt', url: 'http://[::1]:4344/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'local', baseUrl: 'http://0.0.0.0:8098/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'anthropic', baseUrl: 'https://api.anthropic.com/v1' }), false);
+    assert.equal(isLocalModel({ provider: 'openai', baseUrl: 'https://api.openai.com/v1' }), false);
+    assert.equal(isLocalModel({ provider: 'custom' }), false);
+    process.env.HTR_SKIP_FIXED_PROVIDERS = 'llamacpp-lora, my-local';
+    assert.equal(isLocalModel({ provider: 'llamacpp-lora' }), true);
+    assert.equal(isLocalModel({ provider: 'my-local' }), true);
+    assert.equal(isLocalModel({ provider: 'anthropic' }), false);
+  } finally {
+    if (prev === undefined) delete process.env.HTR_SKIP_FIXED_PROVIDERS;
+    else process.env.HTR_SKIP_FIXED_PROVIDERS = prev;
+  }
 });
