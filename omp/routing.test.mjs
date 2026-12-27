@@ -174,6 +174,9 @@ test('isLocalModel detects loopback, LAN, Tailscale, Docker, http:, and opt-in/o
     assert.equal(isLocalModel({ provider: 'plainhttp', baseUrl: 'http://my-server.example.com:8090/v1' }), true);
     assert.equal(isLocalModel({ provider: 'anthropic', baseUrl: 'https://api.anthropic.com/v1' }), false);
     assert.equal(isLocalModel({ provider: 'openai', baseUrl: 'https://api.openai.com/v1' }), false);
+    assert.equal(isLocalModel({ provider: 'fc-cloud', baseUrl: 'https://fc-api.example.com/v1' }), false);
+    assert.equal(isLocalModel({ provider: 'fd-cloud', baseUrl: 'https://fd.example.com/v1' }), false);
+    assert.equal(isLocalModel({ provider: 'ipv6-ula', baseUrl: 'https://[fd12:3456::1]:8090/v1' }), true);
     assert.equal(isLocalModel({ provider: 'custom' }), false);
 
     // Explicit opt-in: HTR_FIXED_LOCAL=1 allows local models to use -Fixed.

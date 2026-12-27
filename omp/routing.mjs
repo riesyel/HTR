@@ -10,7 +10,7 @@ function isPrivateOrLocalHost(host) {
   if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
   if (/^172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
   if (/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}$/.test(h)) return true;
-  if (/^(fc|fd|fe80:)/i.test(h)) return true;
+  if (h.includes(':') && /^(fc|fd|fe80:)/i.test(h)) return true;
   return false;
 }
 
