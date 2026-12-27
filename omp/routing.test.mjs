@@ -156,23 +156,38 @@ test('browse pages do not drop the thirteenth result', () => {
   assert.equal(last.nextOffset, undefined);
 });
 
-test('isLocalModel detects localhost/loopback endpoints and HTR_SKIP_FIXED_PROVIDERS', () => {
-  const prev = process.env.HTR_SKIP_FIXED_PROVIDERS;
+test('isLocalModel detects loopback, LAN, Tailscale, Docker, http:, and opt-in/out env overrides', () => {
+  const prevSkip = process.env.HTR_SKIP_FIXED_PROVIDERS;
+  const prevOptIn = process.env.HTR_FIXED_LOCAL;
   try {
     delete process.env.HTR_SKIP_FIXED_PROVIDERS;
+    delete process.env.HTR_FIXED_LOCAL;
     assert.equal(isLocalModel({ provider: 'llamacpp-lora', baseUrl: 'http://127.0.0.1:8090/v1' }), true);
     assert.equal(isLocalModel({ provider: 'ollama', baseUrl: 'http://localhost:11434/v1' }), true);
-    assert.equal(isLocalModel({ provider: 'basalt', url: 'http://[::1]:4344/v1' }), true);
-    assert.equal(isLocalModel({ provider: 'local', baseUrl: 'http://0.0.0.0:8098/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'basalt', url: 'https://[::1]:4344/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'lan', baseUrl: 'https://192.168.1.50:8090/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'lan10', baseUrl: 'https://10.0.0.5:8090/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'lan172', baseUrl: 'https://172.20.1.2:8090/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'tailscale', baseUrl: 'https://100.64.1.2:8090/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'docker', baseUrl: 'https://ollama:11434/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'mdns', baseUrl: 'https://gpu-box.local:8090/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'plainhttp', baseUrl: 'http://my-server.example.com:8090/v1' }), true);
     assert.equal(isLocalModel({ provider: 'anthropic', baseUrl: 'https://api.anthropic.com/v1' }), false);
     assert.equal(isLocalModel({ provider: 'openai', baseUrl: 'https://api.openai.com/v1' }), false);
     assert.equal(isLocalModel({ provider: 'custom' }), false);
+
+    // Explicit opt-in: HTR_FIXED_LOCAL=1 allows local models to use -Fixed.
+    process.env.HTR_FIXED_LOCAL = '1';
+    assert.equal(isLocalModel({ provider: 'basalt', baseUrl: 'http://127.0.0.1:4344/v1' }), false);
+
+    // Provider skip list still wins even if HTR_FIXED_LOCAL=1.
     process.env.HTR_SKIP_FIXED_PROVIDERS = 'llamacpp-lora, my-local';
-    assert.equal(isLocalModel({ provider: 'llamacpp-lora' }), true);
-    assert.equal(isLocalModel({ provider: 'my-local' }), true);
-    assert.equal(isLocalModel({ provider: 'anthropic' }), false);
+    assert.equal(isLocalModel({ provider: 'llamacpp-lora', baseUrl: 'https://tunnel.example.com/v1' }), true);
+    assert.equal(isLocalModel({ provider: 'anthropic', baseUrl: 'https://api.anthropic.com/v1' }), false);
   } finally {
-    if (prev === undefined) delete process.env.HTR_SKIP_FIXED_PROVIDERS;
-    else process.env.HTR_SKIP_FIXED_PROVIDERS = prev;
+    if (prevSkip === undefined) delete process.env.HTR_SKIP_FIXED_PROVIDERS;
+    else process.env.HTR_SKIP_FIXED_PROVIDERS = prevSkip;
+    if (prevOptIn === undefined) delete process.env.HTR_FIXED_LOCAL;
+    else process.env.HTR_FIXED_LOCAL = prevOptIn;
   }
 });
